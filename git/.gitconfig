@@ -2,13 +2,7 @@
 	name = Daniel Ryan
 	email = d@nielryan.com
 [core]
-	excludesfile = /Users/danielryan/.gitignore_global
-[difftool "sourcetree"]
-	cmd = opendiff \"$LOCAL\" \"$REMOTE\"
-	path = 
-[mergetool "sourcetree"]
-	cmd = /Applications/Sourcetree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
-	trustExitCode = true
+	excludesfile = ~/.gitignore_global
 [filter "lfs"]
 	required = true
 	clean = git-lfs clean -- %f
@@ -22,23 +16,22 @@
 	b = branch
 	c = commit
 	s = status
-  l = log
-  d = diff
-  a = add
-  P = push
-  f = fetch
-  m = merge
-  p = pull
-  r = rebase
-  t = tag
-  i = init
-  st = stash
+	l = log
+	d = diff
+	a = add
+	P = push
+	f = fetch
+	m = merge
+	p = pull
+	r = rebase
+	t = tag
+	i = init
+	st = stash
 	unstage = reset HEAD --
 	last = log -1 HEAD
-  amend = commit --amend
-  uncommit = reset --soft HEAD^
-  unstage = reset HEAD --
-  unmod = checkout -- .
+	amend = commit --amend
+	uncommit = reset --soft HEAD^
+	unmod = checkout -- .
 [pull]
 	rebase = true
 [push]
@@ -46,9 +39,18 @@
 	autoSetupRemote = true
 [init]
 	defaultBranch = main
+# gh and glab live in different places per machine (/opt/homebrew/bin,
+# /usr/bin, ~/.local/bin), and hooks often run without the login PATH, so the
+# helpers extend PATH instead of naming one location.
 [credential "https://github.com"]
-	helper = 
-	helper = !/opt/homebrew/bin/gh auth git-credential
+	helper =
+	helper = !PATH=$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH gh auth git-credential
 [credential "https://gist.github.com"]
-	helper = 
-	helper = !/opt/homebrew/bin/gh auth git-credential
+	helper =
+	helper = !PATH=$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH gh auth git-credential
+[credential "https://gitlab.com"]
+	helper =
+	helper = !PATH=$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH glab auth git-credential
+# Per-machine settings that should not be shared. Ignored when absent.
+[include]
+	path = ~/.gitconfig.local
