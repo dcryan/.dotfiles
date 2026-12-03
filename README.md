@@ -63,7 +63,7 @@ $ stow --restow */
 > **Servers are the default.** On the VPS or any other Linux box, the plain
 > `stow --restow agents` above is all it takes.
 >
-> **The MacBook is the exception.** Its Claude settings (tmux-agentbar hooks)
+> **The MacBook is the exception.** Its Claude settings
 > and Codex config, rules and hooks are `*.mac*` files that the package's
 > `.stow-local-ignore` never stows. Skip the server defaults and link the Mac
 > files over them by hand (stow's `--ignore` matches the END of the path, so no
